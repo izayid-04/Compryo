@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fafafa;
   --foreground: #171717;
+  --card: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --muted: #71717a;
+  --accent: #4f46e5;
+  --accent-foreground: #ffffff;
+  --success: #16a34a;
+  --danger: #dc2626;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+/* System preference, unless the user has explicitly picked "light". */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --card: #161616;
+    --border: rgba(255, 255, 255, 0.1);
+    --muted: #a1a1aa;
+    --accent: #818cf8;
+    --accent-foreground: #0a0a0a;
+    --success: #4ade80;
+    --danger: #f87171;
   }
+}
+
+/* Explicit "dark" choice from the ThemeToggle, wins regardless of system preference. */
+:root[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #161616;
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: #a1a1aa;
+  --accent: #818cf8;
+  --accent-foreground: #0a0a0a;
+  --success: #4ade80;
+  --danger: #f87171;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ThemeToggle: both icons render server-side; the browser decides which one
+   is visible from the live `data-theme` attribute / system preference, so
+   no client JS state or hydration mismatch is involved. */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
 }
