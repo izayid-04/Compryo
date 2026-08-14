@@ -8,6 +8,7 @@ export const fr = {
     "Tout se passe dans ton navigateur : zéro upload, zéro latence réseau, confidentialité totale.",
   footerNote:
     "Fait avec Next.js, TypeScript et l'API Canvas — aucune image ne quitte jamais ton appareil.",
+  madeBy: "Créé par",
 
   featuresTitle: "Pourquoi Compryo",
   featuresSubtitle: "Un compresseur d'images pensé pour être rapide, privé et sans friction.",
@@ -69,6 +70,7 @@ export const en: Record<keyof typeof fr, string | ((count: number) => string)> =
     "Everything happens in your browser: zero upload, zero network latency, total privacy.",
   footerNote:
     "Built with Next.js, TypeScript and the Canvas API — your images never leave your device.",
+  madeBy: "Made by",
 
   featuresTitle: "Why Compryo",
   featuresSubtitle: "An image compressor built to be fast, private, and frictionless.",

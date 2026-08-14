@@ -20,8 +20,19 @@ export function PageContent() {
 
       <FeatureSection />
 
-      <footer className="mt-2 text-center text-xs text-muted sm:text-left">
-        {t("footerNote")}
+      <footer className="mt-2 flex flex-col gap-1 text-center text-xs text-muted sm:text-left">
+        <p>{t("footerNote")}</p>
+        <p>
+          {t("madeBy")}{" "}
+          <a
+            href="https://izayid.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground underline underline-offset-2 hover:text-muted"
+          >
+            Izayid Ali
+          </a>
+        </p>
       </footer>
     </>
   );

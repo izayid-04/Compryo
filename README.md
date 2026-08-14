@@ -102,3 +102,7 @@ Déployé sur [Vercel](https://vercel.com) :
 ```bash
 vercel deploy
 ```
+
+## Auteur
+
+Créé par [Izayid Ali](https://izayid.dev).
